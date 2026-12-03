@@ -230,3 +230,7 @@
 -define(NS_PREAUTHENTICATED_ROSTER_SUBSCRIPTION, <<"urn:xmpp:pars:0">>).
 -define(NS_FEATURE_IBR_TOKEN, <<"urn:xmpp:ibr-token:0">>).
 -define(NS_FEATURE_SUB_PRE_APPROVAL, <<"urn:xmpp:features:pre-approval">>).
+-define(NS_RAA, <<"urn:xmpp:raa:0">>).
+-define(NS_RAA_EMBED_MESSAGE, <<"urn:xmpp:raa:0#embed-message">>).
+-define(NS_RAA_EMBED_PRESENCE_DIRECTED, <<"urn:xmpp:raa:0#embed-presence-directed">>).
+-define(NS_RAA_EMBED_PRESENCE_SUB, <<"urn:xmpp:raa:0#embed-presence-sub">>).

@@ -5973,6 +5973,35 @@
 		   module = 'xep0513',
 		   result = true}).
 
+-xml(raa_query,
+     #elem{name = <<"query">>,
+           xmlns = <<"urn:xmpp:raa:0">>,
+           module = 'xep0489',
+           result = {raa_query}
+          }).
+
+-xml(raa_info,
+     #elem{name = <<"info">>,
+           xmlns = <<"urn:xmpp:raa:0">>,
+           module = 'xep0489',
+           attrs = [#attr{name = <<"affiliation">>,
+                          label = '$affiliation',
+                          enc = {enc_enum, []},
+                          dec = {dec_enum, [[anonymous, registered, member, admin]]},
+                          required = true
+                         },
+                    #attr{name = <<"since">>,
+                          label = '$since',
+                          dec = {dec_utc, []},
+                          enc = {enc_utc, []}},
+                    #attr{name = <<"trust">>,
+                          label = '$trust',
+                          dec = {dec_int, [0, 100]},
+                          enc = {enc_int, []}
+                         }],
+           result = {raa_info, '$affiliation', '$since', '$trust'}
+          }).
+
 -spec dec_mention_type(_) -> atom() | binary().
 dec_mention_type(<<"urn:xmpp:mentions:0#channel">>) -> channel;
 dec_mention_type(<<"urn:xmpp:mentions:0#space">>) -> space;
